@@ -39,7 +39,7 @@ GVT-g kernel config can reference https://github.com/01org/gvt-linux/wiki/GVTg_S
      --disable-slirp --enable-trace-backend=nop 
      --target-list=x86_64-softmmu
 
-## **3.3 complier qemu-lite**
+## **3.3 compiler qemu-lite**
      
      make clean
      make -j10

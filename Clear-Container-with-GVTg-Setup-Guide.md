@@ -81,6 +81,7 @@ After boot with GVT-g enabled host kernel, you can create a clear container with
      echo 1 > /sys/devices/pci0000:00/0000:00:02.0/$UUID/remove
 
 Note1:   this is just an example script, you need to adjust for your setting.
+
 Note2:   make sure to use the correct root option(root=/dev/vda1 or root=PARTUUID=(the uuid in the clear image))
 you can do as follows to get the PARTUUID:
 

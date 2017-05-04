@@ -83,6 +83,7 @@ After boot with GVT-g enabled host kernel, you can create a clear container with
 Note1:   this is just an example script, you need to adjust for your setting.
 
 Note2:   make sure to use the correct root option(root=/dev/vda1 or root=PARTUUID=(the uuid in the clear image))
+
 you can do as follows to get the PARTUUID:
 
      sudo fdisk -lu clear-(the version you choose)-kvm.img

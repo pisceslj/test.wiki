@@ -49,6 +49,16 @@ GVT-g kernel config can reference https://github.com/01org/gvt-linux/wiki/GVTg_S
      make -j10
 # **4 Guest Setup**
 ## **4.1 Prepare guest kernel image**
+Build Kernel Source:
+ 
+     git clone https://github.com/01org/gvt-linux.git
+     cd gvt-linux
+     git checkout gvt-staging
+     echo ""|make oldconfig
+
+Then make sure to enable CONFIG_DRM_I915_GVT and CONFIG_DRM_I915_GVT_KVMGT in ".config", which depends on CONFIG_VFIO_MDEV and CONFIG_VFIO_MDEV_DEVICE.
+
+    make -j8 && make modules_install
 
 
 
@@ -63,8 +73,8 @@ You can download clear linux image from [Download Clear Linux Image](https://dow
 After boot with GVT-g enabled host kernel, you can create a clear container with the script as follows:
 
      #!/bin/sh
-     QEMU_BIN=/home/backup/qemu/x86_64-softmmu/qemu-system-x86_64
-     KERNEL=/home/backup/gvt-linux/vmlinux
+     QEMU_BIN=~/qemu/x86_64-softmmu/qemu-system-x86_64
+     KERNEL=~/gvt-linux/vmlinux
      KERNEL_CMD="reboot=k panic=1 rw tsc=reliable no_timer_check noreplace-smp root=PARTUUID=4aed2554-435f-4918-9f01-29022631a92c clocksource=kvm-clock consol e=ttyS0 loglevel=8 pci=lastbus=0"
  
      #create mdev

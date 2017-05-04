@@ -9,6 +9,10 @@
   * [4.1 Prepare guest kernel image](https://github.com/pisceslj/test/wiki/Clear-Container-with-GVTg-Setup-Guide/#41-prepare-guest-kernel-image)
   * [4.2 Download clear image](https://github.com/pisceslj/test/wiki/Clear-Container-with-GVTg-Setup-Guide/#42-download-clear-image)
 * [5 Basic usage](https://github.com/pisceslj/test/wiki/Clear-Container-with-GVTg-Setup-Guide/#5-basic-usage)
+    * [5.1 Create clear container with script](https://github.com/pisceslj/test/wiki/Clear-Container-with-GVTg-Setup-Guide/#51-create-clear-container-with-script)
+    * [5.2 Verification ](https://github.com/pisceslj/test/wiki/Clear-Container-with-GVTg-Setup-Guide/#52-verification)
+        * [5.2.1 Verify drm/i915 modules](https://github.com/pisceslj/test/wiki/Clear-Container-with-GVTg-Setup-Guide/#521-verify-drmi915-modules)
+        * [5.2.2 Verified by running cases](https://github.com/pisceslj/test/wiki/Clear-Container-with-GVTg-Setup-Guide/#522-verified-by-running-cases)
 
 # **1 Introduction**
 This page contains info on setup GVT-g for clear container, so container VM can use GPU device. 
@@ -54,6 +58,8 @@ You can download clear linux image from [Download Clear Linux Image](https://dow
 
      xz -d clear-(the version you choose)-kvm.img.xz
 # **5 Basic usage**
+## **5.1 Create clear container with script** 
+
 After boot with GVT-g enabled host kernel, you can create a clear container with the script as follows:
 
      #!/bin/sh
@@ -91,4 +97,15 @@ you can do as follows to get the PARTUUID:
      cd /mnt/loader/entries
      cat Clear-Linux-kvm-(the OS version).conf
 
+## **5.2 Verification**
+### **5.2.1 Verify drm/i915 modules**
+
+First verify if drm/i915 module is loaded in clear linux guest. 
+
+     cd /sys/module
+     ls
+
+### **5.2.2 Verified by running cases**
+
+Then try to copy several intel-gpu-tools cases and install required libraries e.g libdrm, libpciaccess, etc. 
 
